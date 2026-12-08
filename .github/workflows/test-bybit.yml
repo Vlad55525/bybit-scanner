@@ -1,0 +1,13 @@
+name: Test Bybit API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Bybit API
+        run: |
+          curl --fail --max-time 30 \
+            "https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT"
